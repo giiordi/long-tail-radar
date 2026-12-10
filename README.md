@@ -48,3 +48,9 @@ CoinGecko's public API may impose variable rate limits or browser/network restri
 - `index.html` — semantic single-page interface
 - `styles.css` — responsive theme and skeletons
 - `app.js` — API requests, cache, filters, localStorage, SVG sparklines, canvas chart
+
+## Demo video
+
+`demo/long-tail-radar-demo.mp4` (77 seconds) — screen recording of the working
+product with live CoinGecko data: ecosystem stats, trending, the Long Tail view,
+filters, watchlist, and a token detail with a 7-day chart.
