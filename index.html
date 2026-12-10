@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1010">
+  <meta name="description" content="Discover the long tail of Solana. Live token analytics, market signals, and a personal watchlist powered by CoinGecko.">
+  <title>Long Tail Radar · Solana token discovery</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Long Tail Radar home"><span class="radar-logo" aria-hidden="true">◔</span><span>long tail<span class="brand-light"> radar</span><small>SOLANA DISCOVERY TERMINAL</small></span></a>
+    <div class="header-right"><span class="network"><i></i> Solana ecosystem</span><a href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer" class="source-link">Powered by CoinGecko ↗</a></div>
+  </header>
+  <main>
+    <div class="intro"><div><div class="eyebrow"><span class="tiny-line"></span> SIGNAL BEYOND THE SPOTLIGHT</div><h1>Find the next <span>long tail.</span></h1><p>Explore Solana’s overlooked assets. Follow the volume. Build your radar.</p></div><div class="live-status"><span id="status-dot" class="status-dot"></span><span id="live-status">Connecting to CoinGecko</span><button id="refresh" class="icon-button" title="Refresh live data" aria-label="Refresh live data">↻</button></div></div>
+    <div id="notice" class="notice" role="status" hidden><span id="notice-text"></span><button id="retry" class="button">Retry</button></div>
+    <section class="stats-grid" aria-label="Solana ecosystem statistics">
+      <article class="stat-card"><div class="stat-label">ECOSYSTEM MARKET CAP <span>↗</span></div><div id="stat-cap" class="stat-value skeleton">&nbsp;</div><div id="stat-cap-note" class="stat-note">Solana ecosystem · CoinGecko</div></article>
+      <article class="stat-card"><div class="stat-label">24H TRADING VOLUME <span>≋</span></div><div id="stat-volume" class="stat-value skeleton">&nbsp;</div><div class="stat-note">Across the Solana ecosystem</div></article>
+      <article class="stat-card"><div class="stat-label">TOKENS ON YOUR RADAR <span>◎</span></div><div id="stat-count" class="stat-value skeleton">&nbsp;</div><div id="stat-count-note" class="stat-note">Loading market coverage</div></article>
+      <article class="stat-card accent-card"><div class="stat-label">LONG TAIL OPPORTUNITIES <span>✧</span></div><div id="stat-tail" class="stat-value skeleton">&nbsp;</div><div class="stat-note">Tracked tokens below $100M market cap</div></article>
+    </section>
+    <section class="trending-section" aria-labelledby="trending-title"><div class="section-caption"><h2 id="trending-title"><span class="green">↗</span> On the radar</h2><span>COINGECKO TRENDING · SOLANA MATCHES</span></div><div id="trending" class="trending-strip" aria-live="polite"><div class="trend-card skeleton">&nbsp;</div><div class="trend-card skeleton">&nbsp;</div><div class="trend-card skeleton">&nbsp;</div></div><p class="small-note">Trending coins matched against the loaded Solana ecosystem. Data by CoinGecko API.</p></section>
+    <section class="market-section" aria-labelledby="market-title">
+      <div class="market-heading"><div><div class="eyebrow">THE EXPLORER</div><h2 id="market-title">A wider view of Solana.</h2></div><div class="tabs" role="group" aria-label="Token view"><button class="tab active" data-view="all" aria-pressed="true">All tokens</button><button class="tab" data-view="tail" aria-pressed="false">✧ Long Tail</button><button class="tab" data-view="watchlist" aria-pressed="false">☆ Watchlist <span id="watch-count">0</span></button></div></div>
+      <div class="filter-bar"><label class="search-field"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search name or symbol…" aria-label="Search token name or symbol"></label><label>Min market cap<input id="min-cap" type="number" min="0" placeholder="USD" inputmode="decimal"></label><label>Max market cap<input id="max-cap" type="number" min="0" placeholder="USD" inputmode="decimal"></label><label>Min 24h volume<input id="min-volume" type="number" min="0" placeholder="USD" inputmode="decimal"></label><label>Price movement<select id="movement"><option value="all">All movements</option><option value="gainers">Gainers only</option><option value="losers">Losers only</option></select></label><button id="reset" class="reset-button">Reset</button></div>
+      <div class="table-meta"><span id="results-count" aria-live="polite">Loading tokens…</span><span>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">CoinGecko API ↗</a></span></div>
+      <div class="table-scroll"><table><thead><tr><th class="star-column"><span class="sr-only">Watchlist</span>☆</th><th><button data-sort="market_cap_rank">#</button></th><th><button data-sort="name">Token</button></th><th class="numeric"><button data-sort="current_price">Price</button></th><th class="numeric"><button data-sort="price_change_percentage_24h">24h %</button></th><th class="numeric"><button data-sort="price_change_percentage_7d_in_currency">7d %</button></th><th class="numeric"><button data-sort="total_volume">24h volume</button></th><th class="numeric" aria-sort="descending"><button data-sort="market_cap">Market cap ↓</button></th><th class="chart-column"><button data-sort="sparkline">Last 7 days</button></th></tr></thead><tbody id="token-body"></tbody></table></div>
+      <div id="empty-state" class="empty-state" hidden><span>◎</span><h3>No tokens in range</h3><p>Adjust your filters or star tokens to add them to your watchlist.</p><button id="empty-reset" class="button">Reset filters</button></div>
+      <div class="table-bottom"><span id="coverage">Live market data · USD</span><button id="load-more" class="button" hidden>Load more tokens ↓</button></div>
+      <p id="view-note" class="small-note">Market cap ranks are global CoinGecko ranks. Select any token to explore its fundamentals.</p>
+    </section>
+    <aside class="discovery-note"><span class="note-icon">⌁</span><div><strong>Small caps. Bigger picture.</strong><p>The Long Tail view surfaces assets below $100M, ranked by trading volume. A starting point for research, not investment advice.</p></div><button id="explore-tail" class="text-button">Explore the long tail ↗</button></aside>
+  </main>
+  <footer><span class="footer-brand">◔ &nbsp;long tail radar</span><span>Built for Superteam × CoinGecko · Analytics / Data / Media</span><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">Data by CoinGecko API ↗</a></footer>
+  <dialog id="token-dialog" aria-labelledby="detail-name"><div class="dialog-inner"><button id="close-dialog" class="close-button" aria-label="Close token details">×</button><div id="detail-content"></div></div></dialog>
+</body>
+</html>
